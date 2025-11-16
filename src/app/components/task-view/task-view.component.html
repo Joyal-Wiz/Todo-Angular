@@ -1,24 +1,788 @@
-<h2>Task Details</h2>
+<div class="details-container" *ngIf="task">
+  
+  <!-- Header with Back Button -->
+  <div class="details-header">
+    <button class="btn-back" (click)="router.navigate(['/tasks'])">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Back to Tasks
+    </button>
+    <button class="btn-edit" (click)="router.navigate(['/tasks/edit', task.id])">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
+        <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+      Edit Task
+    </button>
+  </div>
 
-<div *ngIf="task">
+  <!-- Main Content Card -->
+  <div class="details-card">
+    
+    <!-- Task Name Section -->
+    <div class="task-header-section">
+      <div class="task-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+        </svg>
+      </div>
+      <div class="task-title-wrapper">
+        <h1 class="task-title">{{ task.name }}</h1>
+        <div class="task-badges">
+          <span class="status-badge" [class]="'status-' + task.status.toLowerCase()">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+            {{ task.status }}
+          </span>
+          <span class="priority-badge" [class]="'priority-' + task.priority.toLowerCase()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+            </svg>
+            {{ task.priority }} Priority
+          </span>
+        </div>
+      </div>
+    </div>
 
-  <p><strong>Name:</strong> {{ task.name }}</p>
+    <div class="divider"></div>
 
-  <p><strong>Description:</strong> 
-    {{ task.description || 'No description provided.' }}
-  </p>
+    <!-- Description Section -->
+    <div class="info-section">
+      <div class="section-label">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+        Description
+      </div>
+      <div class="section-content description-content">
+        <p [class.no-description]="!task.description">
+          {{ task.description || 'No description provided.' }}
+        </p>
+      </div>
+    </div>
 
-  <p><strong>Status:</strong> {{ task.status }}</p>
+    <div class="divider"></div>
 
-  <p><strong>Priority:</strong> {{ task.priority }}</p>
+    <!-- Metadata Grid -->
+    <div class="metadata-grid">
+      
+      <div class="metadata-card">
+        <div class="metadata-icon status-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </div>
+        <div class="metadata-content">
+          <div class="metadata-label">Status</div>
+          <div class="metadata-value">{{ task.status }}</div>
+        </div>
+      </div>
 
-  <p><strong>Created On:</strong> {{ task.createdAt | date:'full' }}</p>
+      <div class="metadata-card">
+        <div class="metadata-icon priority-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </div>
+        <div class="metadata-content">
+          <div class="metadata-label">Priority Level</div>
+          <div class="metadata-value">{{ task.priority }}</div>
+        </div>
+      </div>
 
-  <p *ngIf="task.updatedAt">
-    <strong>Updated On:</strong> {{ task.updatedAt | date:'full' }}
-  </p>
+      <div class="metadata-card">
+        <div class="metadata-icon created-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div class="metadata-content">
+          <div class="metadata-label">Created On</div>
+          <div class="metadata-value">{{ task.createdAt | date:'MMM d, y' }}</div>
+          <div class="metadata-subtext">{{ task.createdAt | date:'h:mm a' }}</div>
+        </div>
+      </div>
 
-  <button (click)="router.navigate(['/tasks'])">Back</button>
-  <button (click)="router.navigate(['/tasks/edit', task.id])">Edit</button>
+      <div class="metadata-card" *ngIf="task.updatedAt">
+        <div class="metadata-icon updated-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"></path>
+          </svg>
+        </div>
+        <div class="metadata-content">
+          <div class="metadata-label">Last Updated</div>
+          <div class="metadata-value">{{ task.updatedAt | date:'MMM d, y' }}</div>
+          <div class="metadata-subtext">{{ task.updatedAt | date:'h:mm a' }}</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Timeline Section -->
+    <div class="timeline-section">
+      <h3 class="timeline-title">Timeline</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot created"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Task Created</div>
+            <div class="timeline-date">{{ task.createdAt | date:'full' }}</div>
+          </div>
+        </div>
+        <div class="timeline-item" *ngIf="task.updatedAt">
+          <div class="timeline-dot updated"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Last Modified</div>
+            <div class="timeline-date">{{ task.updatedAt | date:'full' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Action Bar -->
+  <div class="action-bar">
+    <button class="action-btn btn-secondary" (click)="router.navigate(['/tasks'])">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Go Back
+    </button>
+    <button class="action-btn btn-primary" (click)="router.navigate(['/tasks/edit', task.id])">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
+        <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+      Edit Task
+    </button>
+  </div>
 
 </div>
+<style>
+  <div class="details-container" *ngIf="task">
+  
+  <!-- Header with Back Button -->
+  <div class="details-header">
+    <button class="btn-back" (click)="router.navigate(['/tasks'])">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Back to Tasks
+    </button>
+    <button class="btn-edit" (click)="router.navigate(['/tasks/edit', task.id])">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
+        <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+      Edit Task
+    </button>
+  </div>
+
+  <!-- Main Content Card -->
+  <div class="details-card">
+    
+    <!-- Task Name Section -->
+    <div class="task-header-section">
+      <div class="task-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+        </svg>
+      </div>
+      <div class="task-title-wrapper">
+        <h1 class="task-title">{{ task.name }}</h1>
+        <div class="task-badges">
+          <span class="status-badge" [class]="'status-' + task.status.toLowerCase()">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+            {{ task.status }}
+          </span>
+          <span class="priority-badge" [class]="'priority-' + task.priority.toLowerCase()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+            </svg>
+            {{ task.priority }} Priority
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Description Section -->
+    <div class="info-section">
+      <div class="section-label">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+        Description
+      </div>
+      <div class="section-content description-content">
+        <p [class.no-description]="!task.description">
+          {{ task.description || 'No description provided.' }}
+        </p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Metadata Grid -->
+    <div class="metadata-grid">
+      
+      <div class="metadata-card">
+        <div class="metadata-icon status-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </div>
+        <div class="metadata-content">
+          <div class="metadata-label">Status</div>
+          <div class="metadata-value">{{ task.status }}</div>
+        </div>
+      </div>
+
+      <div class="metadata-card">
+        <div class="metadata-icon priority-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </div>
+        <div class="metadata-content">
+          <div class="metadata-label">Priority Level</div>
+          <div class="metadata-value">{{ task.priority }}</div>
+        </div>
+      </div>
+
+      <div class="metadata-card">
+        <div class="metadata-icon created-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div class="metadata-content">
+          <div class="metadata-label">Created On</div>
+          <div class="metadata-value">{{ task.createdAt | date:'MMM d, y' }}</div>
+          <div class="metadata-subtext">{{ task.createdAt | date:'h:mm a' }}</div>
+        </div>
+      </div>
+
+      <div class="metadata-card" *ngIf="task.updatedAt">
+        <div class="metadata-icon updated-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"></path>
+          </svg>
+        </div>
+        <div class="metadata-content">
+          <div class="metadata-label">Last Updated</div>
+          <div class="metadata-value">{{ task.updatedAt | date:'MMM d, y' }}</div>
+          <div class="metadata-subtext">{{ task.updatedAt | date:'h:mm a' }}</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Timeline Section -->
+    <div class="timeline-section">
+      <h3 class="timeline-title">Timeline</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot created"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Task Created</div>
+            <div class="timeline-date">{{ task.createdAt | date:'full' }}</div>
+          </div>
+        </div>
+        <div class="timeline-item" *ngIf="task.updatedAt">
+          <div class="timeline-dot updated"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Last Modified</div>
+            <div class="timeline-date">{{ task.updatedAt | date:'full' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Action Bar -->
+  <div class="action-bar">
+    <button class="action-btn btn-secondary" (click)="router.navigate(['/tasks'])">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Go Back
+    </button>
+    <button class="action-btn btn-primary" (click)="router.navigate(['/tasks/edit', task.id])">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
+        <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+      Edit Task
+    </button>
+  </div>
+
+</div>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .details-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+    min-height: 100vh;
+  }
+
+  /* Header Section */
+  .details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 12px;
+  }
+
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: white;
+    color: #4a5568;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-back:hover {
+    background: #f7fafc;
+    border-color: #cbd5e0;
+    transform: translateX(-2px);
+  }
+
+  .btn-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  }
+
+  .btn-edit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  }
+
+  /* Main Card */
+  .details-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    margin-bottom: 24px;
+  }
+
+  /* Task Header Section */
+  .task-header-section {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
+
+  .task-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+  }
+
+  .task-title-wrapper {
+    flex: 1;
+  }
+
+  .task-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .task-badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .status-badge,
+  .priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .status-badge {
+    background: #edf2f7;
+    color: #4a5568;
+  }
+
+  .status-pending { background: #fef5e7; color: #d68910; }
+  .status-in-progress { background: #e3f2fd; color: #1976d2; }
+  .status-completed { background: #e8f5e9; color: #388e3c; }
+  .status-todo { background: #f3e5f5; color: #7b1fa2; }
+
+  .priority-badge {
+    background: #fff5f5;
+    color: #c53030;
+  }
+
+  .priority-low { background: #e8f5e9; color: #2e7d32; }
+  .priority-medium { background: #fff3e0; color: #ef6c00; }
+  .priority-high { background: #ffebee; color: #c62828; }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #e2e8f0, transparent);
+    margin: 32px 0;
+  }
+
+  /* Info Section */
+  .info-section {
+    margin-bottom: 32px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #4a5568;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .section-label svg {
+    color: #667eea;
+  }
+
+  .section-content {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #2d3748;
+  }
+
+  .description-content p {
+    padding: 20px;
+    background: #f7fafc;
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+  }
+
+  .no-description {
+    color: #a0aec0;
+    font-style: italic;
+  }
+
+  /* Metadata Grid */
+  .metadata-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .metadata-card {
+    display: flex;
+    gap: 14px;
+    padding: 20px;
+    background: #f7fafc;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+  }
+
+  .metadata-card:hover {
+    border-color: #cbd5e0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .metadata-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .status-icon { background: #e3f2fd; color: #1976d2; }
+  .priority-icon { background: #fff3e0; color: #ef6c00; }
+  .created-icon { background: #e8f5e9; color: #388e3c; }
+  .updated-icon { background: #f3e5f5; color: #7b1fa2; }
+
+  .metadata-content {
+    flex: 1;
+  }
+
+  .metadata-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #718096;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .metadata-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 2px;
+  }
+
+  .metadata-subtext {
+    font-size: 13px;
+    color: #a0aec0;
+  }
+
+  /* Timeline Section */
+  .timeline-section {
+    margin-top: 32px;
+  }
+
+  .timeline-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #4a5568;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, #667eea, #764ba2);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+  }
+
+  .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -28px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .timeline-dot.created { background: #667eea; }
+  .timeline-dot.updated { background: #764ba2; }
+
+  .timeline-content {
+    padding: 12px 20px;
+    background: #f7fafc;
+    border-radius: 10px;
+    border-left: 3px solid #667eea;
+  }
+
+  .timeline-event {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 4px;
+  }
+
+  .timeline-date {
+    font-size: 13px;
+    color: #718096;
+  }
+
+  /* Action Bar */
+  .action-bar {
+    display: flex;
+    gap: 12px;
+  }
+
+  .action-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 24px;
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: #4a5568;
+    border: 2px solid #e2e8f0;
+  }
+
+  .btn-secondary:hover {
+    background: #f7fafc;
+    border-color: #cbd5e0;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .details-container {
+      padding: 24px 16px;
+    }
+
+    .details-header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .btn-back,
+    .btn-edit {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .details-card {
+      padding: 28px 20px;
+    }
+
+    .task-header-section {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .task-title {
+      font-size: 26px;
+    }
+
+    .task-badges {
+      justify-content: center;
+    }
+
+    .metadata-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .action-bar {
+      flex-direction: column-reverse;
+    }
+
+    .action-btn {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .task-title {
+      font-size: 22px;
+    }
+
+    .task-icon {
+      width: 56px;
+      height: 56px;
+    }
+
+    .task-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+</style>

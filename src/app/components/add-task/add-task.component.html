@@ -1,31 +1,377 @@
-<h2>{{ isEdit ? 'Edit Task' : 'Add Task' }}</h2>
+<div class="form-container">
+  <div class="form-header">
+    <div class="header-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 11l3 3L22 4"></path>
+        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+      </svg>
+    </div>
+    <h2>{{ isEdit ? 'Edit Task' : 'Add Task' }}</h2>
+    <p class="subtitle">{{ isEdit ? 'Update task details below' : 'Fill in the task information' }}</p>
+  </div>
 
-<form [formGroup]="taskForm" (ngSubmit)="submitForm()">
+  <form [formGroup]="taskForm" (ngSubmit)="submitForm()" class="task-form">
+    
+    <div class="form-group">
+      <label class="form-label">
+        <span class="label-text">Task Name</span>
+        <span class="required">*</span>
+      </label>
+      <div class="input-wrapper">
+        <input 
+          formControlName="name" 
+          type="text"
+          class="form-input"
+          [class.error]="taskForm.controls['name'].touched && taskForm.controls['name'].invalid"
+          placeholder="Enter task name">
+        <div class="input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+        </div>
+      </div>
+      <p *ngIf="taskForm.controls['name'].touched && taskForm.controls['name'].invalid" class="error-message">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        Task name is required
+      </p>
+    </div>
 
-  <label>Task Name</label><br>
-  <input formControlName="name">
-  <p *ngIf="taskForm.controls['name'].touched && taskForm.controls['name'].invalid" style="color:red">
-    Task name is required
-  </p>
-  <br>
+    <div class="form-group">
+      <label class="form-label">
+        <span class="label-text">Description</span>
+      </label>
+      <div class="textarea-wrapper">
+        <textarea 
+          formControlName="description" 
+          class="form-textarea"
+          placeholder="Provide detailed task description..."
+          rows="4"></textarea>
+      </div>
+    </div>
 
-  <label>Description</label><br>
-  <textarea formControlName="description"></textarea>
-  <br><br>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">
+          <span class="label-text">Status</span>
+        </label>
+        <div class="select-wrapper">
+          <select formControlName="status" class="form-select">
+            <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+          </select>
+          <div class="select-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
 
-  <label>Status</label><br>
-  <select formControlName="status">
-    <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
-  </select>
-  <br><br>
+      <div class="form-group">
+        <label class="form-label">
+          <span class="label-text">Priority</span>
+        </label>
+        <div class="select-wrapper">
+          <select formControlName="priority" class="form-select">
+            <option *ngFor="let p of priorityOptions" [value]="p">{{ p }}</option>
+          </select>
+          <div class="select-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <label>Priority</label><br>
-  <select formControlName="priority">
-    <option *ngFor="let p of priorityOptions" [value]="p">{{ p }}</option>
-  </select>
-  <br><br>
+    <div class="form-actions">
+      <button type="button" (click)="router.navigate(['/tasks'])" class="btn btn-secondary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        Cancel
+      </button>
+      <button type="submit" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        {{ isEdit ? 'Update Task' : 'Create Task' }}
+      </button>
+    </div>
 
-  <button type="submit">{{ isEdit ? 'Update Task' : 'Create Task' }}</button>
-  <button type="button" (click)="router.navigate(['/tasks'])">Cancel</button>
+  </form>
+</div>
 
-</form>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .form-container {
+    max-width: 720px;
+    margin: 40px auto;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  .form-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px 40px 50px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+  }
+
+  .form-header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+  }
+
+  .header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 1;
+  }
+
+  .form-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+  }
+
+  .task-form {
+    padding: 40px;
+  }
+
+  .form-group {
+    margin-bottom: 28px;
+  }
+
+  .form-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d3748;
+  }
+
+  .label-text {
+    color: #2d3748;
+  }
+
+  .required {
+    color: #e53e3e;
+    margin-left: 4px;
+  }
+
+  .input-wrapper,
+  .textarea-wrapper,
+  .select-wrapper {
+    position: relative;
+  }
+
+  .form-input,
+  .form-textarea,
+  .form-select {
+    width: 100%;
+    padding: 14px 16px;
+    padding-right: 45px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #2d3748;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    outline: none;
+  }
+
+  .form-input:focus,
+  .form-textarea:focus,
+  .form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+
+  .form-input.error {
+    border-color: #fc8181;
+    background: #fff5f5;
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+  }
+
+  .form-select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 45px;
+  }
+
+  .input-icon,
+  .select-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0aec0;
+    pointer-events: none;
+  }
+
+  .select-icon {
+    transition: transform 0.3s ease;
+  }
+
+  .form-select:focus ~ .select-icon {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  .error-message {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #e53e3e;
+    font-weight: 500;
+  }
+
+  .error-message svg {
+    flex-shrink: 0;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 2px solid #f7fafc;
+  }
+
+  .btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    background: #f7fafc;
+    color: #4a5568;
+    border: 2px solid #e2e8f0;
+  }
+
+  .btn-secondary:hover {
+    background: #edf2f7;
+    border-color: #cbd5e0;
+  }
+
+  @media (max-width: 640px) {
+    .form-container {
+      margin: 20px;
+      border-radius: 16px;
+    }
+
+    .form-header {
+      padding: 30px 24px 40px;
+    }
+
+    .form-header h2 {
+      font-size: 26px;
+    }
+
+    .task-form {
+      padding: 28px 24px;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .form-actions {
+      flex-direction: column-reverse;
+    }
+
+    .btn {
+      width: 100%;
+    }
+  }
+</style>
