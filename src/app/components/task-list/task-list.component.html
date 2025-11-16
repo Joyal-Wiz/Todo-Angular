@@ -1,0 +1,33 @@
+<h2>Task List</h2>
+
+<div *ngIf="tasks.length === 0">
+  <p>No tasks found.</p>
+  <a routerLink="/tasks/add">Add a task</a>
+</div>
+
+<table *ngIf="tasks.length > 0" border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Status</th>
+      <th>Priority</th>
+      <th>Created On</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let t of tasks">
+      <td>{{ t.name }}</td>
+      <td>{{ t.status }}</td>
+      <td>{{ t.priority }}</td>
+      <td>{{ t.createdAt | date:'short' }}</td>
+
+      <td>
+        <button (click)="viewTask(t.id)">View</button>
+        <button (click)="editTask(t.id)">Edit</button>
+        <button (click)="deleteTask(t.id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

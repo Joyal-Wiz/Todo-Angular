@@ -1,0 +1,31 @@
+<h2>{{ isEdit ? 'Edit Task' : 'Add Task' }}</h2>
+
+<form [formGroup]="taskForm" (ngSubmit)="submitForm()">
+
+  <label>Task Name</label><br>
+  <input formControlName="name">
+  <p *ngIf="taskForm.controls['name'].touched && taskForm.controls['name'].invalid" style="color:red">
+    Task name is required
+  </p>
+  <br>
+
+  <label>Description</label><br>
+  <textarea formControlName="description"></textarea>
+  <br><br>
+
+  <label>Status</label><br>
+  <select formControlName="status">
+    <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+  </select>
+  <br><br>
+
+  <label>Priority</label><br>
+  <select formControlName="priority">
+    <option *ngFor="let p of priorityOptions" [value]="p">{{ p }}</option>
+  </select>
+  <br><br>
+
+  <button type="submit">{{ isEdit ? 'Update Task' : 'Create Task' }}</button>
+  <button type="button" (click)="router.navigate(['/tasks'])">Cancel</button>
+
+</form>

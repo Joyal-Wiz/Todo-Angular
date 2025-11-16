@@ -1,0 +1,24 @@
+<h2>Task Details</h2>
+
+<div *ngIf="task">
+
+  <p><strong>Name:</strong> {{ task.name }}</p>
+
+  <p><strong>Description:</strong> 
+    {{ task.description || 'No description provided.' }}
+  </p>
+
+  <p><strong>Status:</strong> {{ task.status }}</p>
+
+  <p><strong>Priority:</strong> {{ task.priority }}</p>
+
+  <p><strong>Created On:</strong> {{ task.createdAt | date:'full' }}</p>
+
+  <p *ngIf="task.updatedAt">
+    <strong>Updated On:</strong> {{ task.updatedAt | date:'full' }}
+  </p>
+
+  <button (click)="router.navigate(['/tasks'])">Back</button>
+  <button (click)="router.navigate(['/tasks/edit', task.id])">Edit</button>
+
+</div>
